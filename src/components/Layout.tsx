@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { NavView, TeamMember, ThemeMode } from '../types';
+import milestoneLogo from '../assets/milestone-logo.png';
 import { MemberAvatar } from './Badge';
 
 interface LayoutProps {
@@ -76,28 +77,25 @@ export function Layout({
     <div className="flex h-full flex-col justify-between">
       <div>
         {/* Brand */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4 dark:border-slate-800">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-xs">
-              M
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
-                Milestone
-              </p>
-              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                {projectName}
-              </p>
-            </div>
-          </div>
+        <div className="relative flex flex-col items-center border-b border-slate-200 px-4 pt-3 pb-3 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+            className="absolute top-3 right-3 rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
           </button>
+          <div className="flex h-24 w-44 items-center justify-center overflow-hidden rounded-xl dark:bg-white dark:px-2">
+            <img
+              src={milestoneLogo}
+              alt="Milestone"
+              className="h-36 w-36 max-w-none object-contain select-none"
+            />
+          </div>
+          <p className="mt-1 max-w-full truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            {projectName}
+          </p>
         </div>
 
         {/* Navigation Links */}
@@ -203,38 +201,37 @@ export function Layout({
 
         {/* Signed-in User Card */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <MemberAvatar member={currentUser} size="sm" />
-              <div className="min-w-0">
-                <div className="flex items-center gap-1">
-                  <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
-                    {currentUser.name}
-                  </p>
-                  {currentUser.isAdmin && (
-                    <span title="Workspace Admin">
-                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
-                    </span>
-                  )}
-                </div>
-                <p className="truncate font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                  Code: {currentUser.code} {currentUser.isAdmin ? '• Admin' : ''}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <MemberAvatar member={currentUser} size="sm" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  {currentUser.name}
                 </p>
+                {currentUser.isAdmin && (
+                  <span title="Workspace Admin">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                  </span>
+                )}
               </div>
+              <p className="truncate font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                Code: {currentUser.code} {currentUser.isAdmin ? '• Admin' : ''}
+              </p>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                onOpenSwitchAccount();
-                setMobileMenuOpen(false);
-              }}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-white hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
-              title="Switch Account / Join"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              onOpenSwitchAccount();
+              setMobileMenuOpen(false);
+            }}
+            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-600 hover:text-white dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white"
+            title="Logout or Switch Account"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout / Switch</span>
+          </button>
         </div>
 
         {currentUser.isAdmin && (
@@ -316,12 +313,26 @@ export function Layout({
             <button
               type="button"
               onClick={onOpenSwitchAccount}
-              className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50 sm:flex dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-indigo-700"
+              className="hidden items-center gap-3 rounded-full border border-slate-200 bg-white px-4 py-1.5 shadow-2xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 sm:flex dark:border-slate-700 dark:bg-slate-800/90 dark:hover:border-indigo-600"
               title="Switch account or request access"
             >
-              <MemberAvatar member={currentUser} size="xs" />
-              <span>{currentUser.name}</span>
-              <span className="font-mono text-[10px] text-slate-400">#{currentUser.code}</span>
+              <MemberAvatar member={currentUser} size="md" />
+              <div className="text-left leading-tight">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    {currentUser.name}
+                  </span>
+                  {currentUser.isAdmin && (
+                    <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {currentUser.role}
+                </p>
+              </div>
+              <span className="rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-xs font-bold text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300">
+                #{currentUser.code}
+              </span>
             </button>
 
             {/* Theme Toggle */}

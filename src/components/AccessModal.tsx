@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { AccessRequest, TeamMember } from '../types';
+import milestoneLogo from '../assets/milestone-logo.png';
 
 interface AccessModalProps {
   isOpen: boolean;
@@ -96,39 +97,38 @@ export function AccessModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Brand Header */}
-        <div className="relative border-b border-slate-200 bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 px-6 py-5 text-white dark:border-slate-800">
+        <div className="relative border-b border-slate-200 bg-gradient-to-b from-white to-indigo-50/60 px-6 pt-4 pb-4 text-center dark:border-slate-800 dark:from-slate-900 dark:to-slate-900">
           {canDismiss && (
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 rounded-lg p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
+              className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
           )}
 
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-lg font-bold ring-1 ring-white/25">
-              M
-            </div>
-            <div>
-              <h2 className="text-lg font-bold tracking-tight">Milestone</h2>
-              <p className="text-xs text-indigo-100">
-                Team Project Tracker &bull; Workspace Access
-              </p>
-            </div>
+          <div className="mx-auto flex h-24 w-44 items-center justify-center overflow-hidden rounded-2xl dark:bg-white dark:px-2">
+            <img
+              src={milestoneLogo}
+              alt="Milestone"
+              className="h-36 w-36 max-w-none object-contain select-none"
+            />
           </div>
+          <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            Team Project Tracker &bull; Workspace Access
+          </p>
 
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white/95">
+          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
             {isCloudConnected ? (
               <>
-                <Wifi className="h-3 w-3 text-emerald-300" />
+                <Wifi className="h-3 w-3 text-emerald-500" />
                 Real-Time Cloud Sync Active
               </>
             ) : (
               <>
-                <WifiOff className="h-3 w-3 text-amber-200" />
+                <WifiOff className="h-3 w-3 text-amber-500" />
                 Local Browser Mode
               </>
             )}
